@@ -1,0 +1,9 @@
+{
+  "name": "ABYSSAL",
+  "short_name": "ABYSSAL",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#061321",
+  "theme_color": "#061321",
+  "icons": []
+}

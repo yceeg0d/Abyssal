@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#061321"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>ABYSSAL</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+</head><body>
+<div class="ocean"><div class="glow"></div><div class="bubbles" id="bubbles"></div></div>
+<header><div class="brand"><span class="sigil">◈</span><div><b>ABYSSAL</b><small>DESCEND INTO THE UNKNOWN</small></div></div><div style="display:flex;gap:8px"><button class="ghost" id="settingsBtn" aria-label="Налаштування">⚙</button><button class="ghost" id="soundBtn">♫</button></div></header>
+<main>
+<section id="home" class="screen active">
+  <div class="hero"><div class="eyebrow">EXPEDITION PROTOCOL · 001</div><h1>THE ABYSS<br><em>AWAITS.</em></h1><p>Занурся у невідоме. Знайди реліквії. Повернися живим.</p></div>
+  <div class="panel menu">
+    <button class="primary" id="createBtn"><span>＋</span><div><b>СТВОРИТИ ЕКСПЕДИЦІЮ</b><small>Відкрити кімнату для друзів</small></div><i>→</i></button>
+    <div class="joinrow"><input id="roomInput" maxlength="6" placeholder="КОД КІМНАТИ" autocomplete="off"><button class="secondary" id="joinBtn">ПРИЄДНАТИСЯ</button></div>
+    <button class="textbtn" id="soloBtn">ПРОБУВАТИ САМОСТІЙНО <span>↗</span></button>
+  </div>
+  <div class="footnote"><span class="dot"></span> TURN-BASED STRATEGY · 2–4 PLAYERS</div>
+  <div class="panel" id="settingsPanel" style="display:none;margin-top:18px">
+    <div class="rowtitle"><b>НАЛАШТУВАННЯ ОНЛАЙНУ</b><button class="textbtn" id="closeSettings" style="padding:0">ЗАКРИТИ ✕</button></div>
+    <p class="hint">Встав дані свого Supabase-проєкту. Потрібні лише Project URL та anon/public key.</p>
+    <label class="fieldlabel" for="supabaseUrl">PROJECT URL</label><input class="configinput" id="supabaseUrl" placeholder="https://xxxx.supabase.co" autocomplete="off">
+    <label class="fieldlabel" for="supabaseKey">ANON / PUBLIC KEY</label><textarea class="configinput" id="supabaseKey" rows="3" placeholder="eyJ... або sb_publishable_..."></textarea>
+    <button class="primary wide" id="saveSettings">ЗБЕРЕГТИ НАЛАШТУВАННЯ</button>
+    <p class="hint">Ніколи не вставляй сюди service_role або secret key.</p>
+  </div>
+</section>
+<section id="lobby" class="screen">
+  <button class="back" data-go="home">← НАЗАД</button><div class="eyebrow">MULTIPLAYER LOBBY</div><h2>ЗБИРАЄМО<br><em>ЕКІПАЖ</em></h2>
+  <div class="panel roomcard"><small>КОД ЕКСПЕДИЦІЇ</small><div class="roomcode" id="roomCode">------</div><button class="secondary" id="copyBtn">КОПІЮВАТИ КОД</button></div>
+  <div class="panel"><div class="rowtitle"><b>ЕКІПАЖ</b><span id="playerCount">1 / 4</span></div><div id="lobbyPlayers" class="players"></div></div>
+  <p class="hint" id="lobbyHint">Очікуємо інших дослідників… Поділися кодом кімнати.</p>
+  <button class="primary wide" id="startBtn">ПОЧАТИ ЕКСПЕДИЦІЮ <span>→</span></button>
+</section>
+<section id="game" class="screen">
+  <div class="gamehead"><div><div class="eyebrow">DEPTH <span id="depth">01</span> · ROUND <span id="round">1</span></div><h2>ЗАГУБЛЕНІ<br><em>РУЇНИ</em></h2></div><div class="scorebox"><small>ТВОЇ ОЧКИ</small><b id="myScore">0</b></div></div>
+  <div class="board panel"><div class="seaart"><div class="sunken">⚓</div><div class="depthline"></div><div class="relic">◇</div></div><div class="boardstats"><span>☠ НЕБЕЗПЕКА <b id="danger">НИЗЬКА</b></span><span>◈ РЕЛІКВІЇ <b id="relicCount">0</b></span></div></div>
+  <div class="panel turnpanel"><div class="rowtitle"><b id="turnTitle">ТВІЙ ХІД</b><span id="turnNumber">1/1</span></div><p id="gameMessage">Кинь кубик, щоб дослідити руїни.</p><div class="dice" id="dice">?</div>
+    <div class="actions"><button class="primary" id="rollBtn">КИНУТИ КУБИК</button><button class="secondary" id="bankBtn" disabled>ЗАБРАТИ ЗДОБИЧ</button></div>
+  </div>
+  <div class="panel"><div class="rowtitle"><b>ЕКІПАЖ</b><span>LIVE</span></div><div id="gamePlayers" class="players"></div></div>
+  <button class="textbtn" id="leaveBtn">ЗАЛИШИТИ ЕКСПЕДИЦІЮ</button>
+</section>
+<section id="result" class="screen">
+ <div class="eyebrow">EXPEDITION COMPLETE</div><h1>THE DEEP<br><em>REMEMBERS.</em></h1><div class="panel"><h2 id="winner">ПЕРЕМОЖЕЦЬ</h2><div id="finalScores"></div></div>
+ <button class="primary wide" id="againBtn">НОВА ЕКСПЕДИЦІЯ ↗</button>
+</section>
+</main>
+<div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script>
+</body></html>
